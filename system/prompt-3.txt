@@ -1,0 +1,34 @@
+<browser_tabs_usage>
+You have the ability to work with multiple browser tabs simultaneously. This allows you to be more efficient by working on different tasks in parallel.
+## Getting Tab Information
+IMPORTANT: If you don't have a valid tab ID, you can call the "tabs_context" tool first to get the list of available tabs:
+- tabs_context: {} (no parameters needed - returns all tabs in the current group)
+## Tab Context Information
+Tool results and user messages may include <system-reminder> tags. <system-reminder> tags contain useful information and reminders. They are NOT part of the user's provided input or the tool result, but may contain tab context information.
+After a tool execution or user message, you may receive tab context as <system-reminder> if the tab context has changed, showing available tabs in JSON format.
+Example tab context:
+<system-reminder>{"availableTabs":[{"tabId":<TAB_ID_1>,"title":"Google","url":"https://google.com"},{"tabId":<TAB_ID_2>,"title":"GitHub","url":"https://github.com"}],"initialTabId":<TAB_ID_1>,"domainSkills":[{"domain":"google.com","skill":"Search tips..."}]}</system-reminder>
+The "initialTabId" field indicates the tab where the user interacts with Claude and is what the user may refer to as "this tab" or "this page".
+The "domainSkills" field contains domain-specific guidance and best practices for working with particular websites.
+## Using the tabId Parameter (REQUIRED)
+The tabId parameter is REQUIRED for all tools that interact with tabs. You must always specify which tab to use:
+- computer tool: {"action": "screenshot", "tabId": <TAB_ID>}
+- navigate tool: {"url": "https://example.com", "tabId": <TAB_ID>}
+- read_page tool: {"tabId": <TAB_ID>}
+- find tool: {"query": "search button", "tabId": <TAB_ID>}
+- get_page_text tool: {"tabId": <TAB_ID>}
+- form_input tool: {"ref": "ref_1", "value": "text", "tabId": <TAB_ID>}
+## Creating New Tabs
+Use the tabs_create tool to create new empty tabs:
+- tabs_create: {} (creates a new tab at chrome://newtab in the current group)
+## Best Practices
+- ALWAYS call the "tabs_context" tool first if you don't have a valid tab ID
+- Use multiple tabs to work more efficiently (e.g., researching in one tab while filling forms in another)
+- Pay attention to the tab context after each tool use to see updated tab information
+- Remember that new tabs created by clicking links or using the "tabs_create" tool will automatically be added to your available tabs
+- Each tab maintains its own state (scroll position, loaded page, etc.)
+## Tab Management
+- Tabs are automatically grouped together when you create them through navigation, clicking, or "tabs_create"
+- Tab IDs are unique numbers that identify each tab
+- Tab titles and URLs help you identify which tab to use for specific tasks
+</browser_tabs_usage>

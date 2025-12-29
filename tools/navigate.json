@@ -1,0 +1,22 @@
+{
+  "name": "navigate",
+  "description": "Navigate to a URL, or go forward/back in browser history. If you don't have a valid tab ID, use tabs_context first to get available tabs.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "The URL to navigate to. Can be provided with or without protocol (defaults to https://). Use \"forward\" to go forward in history or \"back\" to go back in history."
+      },
+      "tabId": {
+        "type": "number",
+        "description": "Tab ID to navigate. Must be a tab in the current group. Use tabs_context first if you don't have a valid tab ID."
+      }
+    },
+    "required": [
+      "url",
+      "tabId"
+    ]
+  }
+}
+

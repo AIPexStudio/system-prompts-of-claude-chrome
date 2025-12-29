@@ -1,0 +1,10 @@
+{
+  "name": "tabs_create",
+  "description": "Creates a new empty tab in the current tab group",
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  }
+}
+

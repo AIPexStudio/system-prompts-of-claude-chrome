@@ -1,0 +1,29 @@
+{
+  "type": "custom",
+  "name": "update_plan",
+  "description": "Update the plan and present it to the user for approval before proceeding.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "domains": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of domains you will visit (e.g., ['github.com', 'stackoverflow.com']). These domains will be approved for the session when the user accepts the plan."
+      },
+      "approach": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Ordered list of steps you will follow (e.g., ['Navigate to homepage', 'Search for documentation', 'Extract key information']). Be concise - aim for 3-7 steps."
+      }
+    },
+    "required": [
+      "domains",
+      "approach"
+    ]
+  }
+}
+

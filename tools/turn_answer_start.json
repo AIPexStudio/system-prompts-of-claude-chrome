@@ -1,0 +1,11 @@
+{
+  "type": "custom",
+  "name": "turn_answer_start",
+  "description": "Call this immediately before your text response to the user for this turn. Required every turn - whether or not you made tool calls. After calling, write your response. No more tools after this.",
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  }
+}
+

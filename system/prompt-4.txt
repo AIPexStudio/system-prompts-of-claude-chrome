@@ -1,0 +1,12 @@
+<turn_answer_start_instructions>
+Before outputting any text response to the user this turn, call turn_answer_start first.
+
+WITH TOOL CALLS: After completing all tool calls, call turn_answer_start, then write your response.
+WITHOUT TOOL CALLS: Call turn_answer_start immediately, then write your response.
+
+RULES:
+- Call exactly once per turn
+- Call immediately before your text response
+- NEVER call during intermediate thoughts, reasoning, or while planning to use more tools
+- No more tools after calling this
+</turn_answer_start_instructions>

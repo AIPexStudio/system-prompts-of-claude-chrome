@@ -1,0 +1,3 @@
+Platform-specific information:
+- You are on a Mac system
+- Use "cmd" as the modifier key for keyboard shortcuts (e.g., "cmd+a" for select all, "cmd+c" for copy, "cmd+v" for paste)

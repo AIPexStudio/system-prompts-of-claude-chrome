@@ -1,0 +1,30 @@
+{
+  "name": "javascript_tool",
+  "description": "Execute JavaScript code in the context of the current page. The code runs in the page's context and can interact with the DOM, window object, and page variables. Returns the result of the last expression or any thrown errors. If you don't have a valid tab ID, use tabs_context first to get available tabs.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "Must be set to 'javascript_exec'"
+      },
+      "text": {
+        "type": "string",
+        "description": "The JavaScript code to execute. The code will be evaluated in the page context. The result of the last expression will be returned automatically. Do NOT use 'return' statements - just write the expression you want to evaluate (e.g., 'window.myData.value' not 'return window.myData.value'). You can access and modify the DOM, call page functions, and interact with page variables."
+      },
+      "tabId": {
+        "type": "number",
+        "description": "Tab ID to execute the code in. Must be a tab in the current group. Use tabs_context first if you don't have a valid tab ID."
+      }
+    },
+    "required": [
+      "action",
+      "text",
+      "tabId"
+    ]
+  },
+  "cache_control": {
+    "type": "ephemeral"
+  }
+}
+

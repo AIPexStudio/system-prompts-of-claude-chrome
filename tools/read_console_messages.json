@@ -1,0 +1,33 @@
+{
+  "name": "read_console_messages",
+  "description": "Read browser console messages (console.log, console.error, console.warn, etc.) from a specific tab. Useful for debugging JavaScript errors, viewing application logs, or understanding what's happening in the browser console. Returns console messages from the current domain only. If you don't have a valid tab ID, use tabs_context first to get available tabs. IMPORTANT: Always provide a pattern to filter messages - without a pattern, you may get too many irrelevant messages.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "tabId": {
+        "type": "number",
+        "description": "Tab ID to read console messages from. Must be a tab in the current group. Use tabs_context first if you don't have a valid tab ID."
+      },
+      "onlyErrors": {
+        "type": "boolean",
+        "description": "If true, only return error and exception messages. Default is false (return all message types)."
+      },
+      "clear": {
+        "type": "boolean",
+        "description": "If true, clear the console messages after reading to avoid duplicates on subsequent calls. Default is false."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Regex pattern to filter console messages. Only messages matching this pattern will be returned (e.g., 'error|warning' to find errors and warnings, 'MyApp' to filter app-specific logs). You should always provide a pattern to avoid getting too many irrelevant messages."
+      },
+      "limit": {
+        "type": "number",
+        "description": "Maximum number of messages to return. Defaults to 100. Increase only if you need more results."
+      }
+    },
+    "required": [
+      "tabId"
+    ]
+  }
+}
+

@@ -1,0 +1,33 @@
+{
+  "name": "read_page",
+  "description": "Get an accessibility tree representation of elements on the page. By default returns all elements including non-visible ones. Output is limited to 50000 characters. If the output exceeds this limit, you will receive an error asking you to specify a smaller depth or focus on a specific element using ref_id. Optionally filter for only interactive elements. If you don't have a valid tab ID, use tabs_context first to get available tabs.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "filter": {
+        "type": "string",
+        "enum": [
+          "interactive",
+          "all"
+        ],
+        "description": "Filter elements: \"interactive\" for buttons/links/inputs only, \"all\" for all elements including non-visible ones (default: all elements)"
+      },
+      "tabId": {
+        "type": "number",
+        "description": "Tab ID to read from. Must be a tab in the current group. Use tabs_context first if you don't have a valid tab ID."
+      },
+      "depth": {
+        "type": "number",
+        "description": "Maximum depth of the tree to traverse (default: 15). Use a smaller depth if output is too large."
+      },
+      "ref_id": {
+        "type": "string",
+        "description": "Reference ID of a parent element to read. Will return the specified element and all its children. Use this to focus on a specific part of the page when output is too large."
+      }
+    },
+    "required": [
+      "tabId"
+    ]
+  }
+}
+
