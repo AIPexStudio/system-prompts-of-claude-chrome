@@ -1,6 +1,10 @@
 # System Prompts and Tools of Claude Chrome
 
+[中文版 README](README.zh.md) | [English README](README.md)
+
 This repository contains system prompts and tool definitions for Claude Chrome, a web automation assistant.
+
+> 📖 **How Claude in Chrome works**: For a detailed explanation of how Claude Chrome works, see [How Claude Chrome Works](https://www.claudechrome.com/en/blog/how-claude-chrome-works).
 
 ## 📁 Project Structure
 
@@ -69,3 +73,4 @@ This repository serves as a reference for:
 - System prompt structure and content
 - Tool definition schemas
 - Browser automation capabilities
+
